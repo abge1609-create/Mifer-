@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para mi princesita hermosa ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  background: black;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  color: white;
+  text-align: center;
+}
+
+.stars {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: url('https://www.transparenttextures.com/patterns/stardust.png');
+  animation: moveStars 50s linear infinite;
+}
+
+@keyframes moveStars {
+  from {background-position: 0 0;}
+  to {background-position: 1000px 1000px;}
+}
+
+#startBtn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 20px 40px;
+  font-size: 22px;
+  border-radius: 50px;
+  border: none;
+  background: linear-gradient(45deg, #ff4d6d, #ff99c8);
+  color: white;
+  cursor: pointer;
+  box-shadow: 0 0 30px pink;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% {transform: translate(-50%, -50%) scale(1);}
+  50% {transform: translate(-50%, -50%) scale(1.1);}
+  100% {transform: translate(-50%, -50%) scale(1);}
+}
+
+.letra {
+  position: absolute;
+  bottom: 15%;
+  width: 100%;
+  font-size: 26px;
+  color: pink;
+}
+
+.foto {
+  position: absolute;
+  width: 180px;
+  border-radius: 20px;
+  box-shadow: 0 0 20px pink;
+  opacity: 0;
+  transition: 2s;
+}
+
+.heart {
+  position: absolute;
+  font-size: 20px;
+  animation: float 2s linear forwards;
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-200px);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars"></div>
+
+<button id="startBtn">💖 Ábrelo mi princesita hermosa 💖</button>
+
+<audio id="music" src="musica.mp3"></audio>
+
+<div class="letra" id="texto"></div>
+
+<!-- 8 FOTOS -->
+<img src="foto1.jpg" class="foto" style="top:60%; left:10%;">
+<img src="foto2.jpg" class="foto" style="top:50%; right:10%;">
+<img src="foto3.jpg" class="foto" style="top:30%; left:40%;">
+<img src="foto4.jpg" class="foto" style="top:70%; left:30%;">
+<img src="foto5.jpg" class="foto" style="top:20%; left:15%;">
+<img src="foto6.jpg" class="foto" style="top:25%; right:20%;">
+<img src="foto7.jpg" class="foto" style="top:65%; right:25%;">
+<img src="foto8.jpg" class="foto" style="top:40%; left:70%;">
+
+<script>
+
+const music = document.getElementById("music");
+const texto = document.getElementById("texto");
+
+/* BOTÓN */
+document.getElementById("startBtn").onclick = () => {
+  document.getElementById("startBtn").style.display = "none";
+
+  music.play().catch(e => console.log(e));
+
+  setTimeout(() => {
+    iniciarLetra();
+  }, 2000);
+
+  mostrarFotos();
+};
+
+/* LETRA */
+const letra = [
+{t:2,txt:"Para mi princesita hermosa 💖"},
+{t:7,txt:"Ay nos hubieran visto"},
+{t:12,txt:"Estábamos allí sentados"},
+{t:16,txt:"Frente a frente"},
+{t:20,txt:"No podía faltarnos la luna"},
+{t:24,txt:"Y hablábamos de todo un poco"},
+{t:28,txt:"Y todo nos causaba risa"},
+{t:32,txt:"Como dos tontos 💖"},
+{t:36,txt:"Y yo que no veía la hora"},
+{t:40,txt:"De tenerte en mis brazos"},
+{t:44,txt:"Y poderte decir..."},
+{t:48,txt:"TE AMO ❤️"},
+{t:52,txt:"Desde el primer momento en que te vi"},
+{t:56,txt:"Y hace tiempo te buscaba"},
+{t:60,txt:"Y ya te imaginaba así 💘"},
+{t:64,txt:"Te amo"},
+{t:68,txt:"Aunque no es tan fácil de decir"},
+{t:72,txt:"Y defino lo que siento"},
+{t:76,txt:"Con estas palabras ❤️"},
+{t:80,txt:"Te amo 💖"},
+{t:92,txt:"Y de pronto nos rodeó el silencio"},
+{t:96,txt:"Y nos miramos fijamente"},
+{t:100,txt:"Uno al otro 💕"},
+{t:104,txt:"Tus manos entre las mías"},
+{t:108,txt:"Me muero si no te vuelvo a ver 😔"},
+{t:112,txt:"Y tenerte en mis brazos"},
+{t:116,txt:"Y poderte decir..."},
+{t:120,txt:"TE AMO ❤️"},
+{t:124,txt:"Desde el primer momento en que te vi"},
+{t:128,txt:"Y hace tiempo te buscaba"},
+{t:132,txt:"Y ya te imaginaba así 💘"},
+{t:136,txt:"Te amo"},
+{t:140,txt:"Aunque no es tan fácil de decir"},
+{t:144,txt:"Y defino lo que siento"},
+{t:148,txt:"Con estas palabras ❤️"},
+{t:152,txt:"TE AMO 💖"},
+{t:168,txt:"Tú eres todo para mí 💘"},
+{t:182,txt:"Siempre te voy a amar ❤️"}
+];
+
+/* SINCRONIZACIÓN */
+function iniciarLetra(){
+  let i = 0;
+
+  function actualizar(){
+    let tiempo = music.currentTime;
+
+    if (i < letra.length - 1 && tiempo >= letra[i+1].t) {
+      i++;
+    }
+
+    texto.innerText = letra[i].txt;
+
+    requestAnimationFrame(actualizar);
+  }
+
+  actualizar();
+}
+
+/* FOTOS (AHORA 8) */
+function mostrarFotos(){
+  const fotos = document.querySelectorAll(".foto");
+
+  setInterval(()=>{
+    fotos.forEach(f=>f.style.opacity = 0);
+    let f = fotos[Math.floor(Math.random()*fotos.length)];
+    f.style.opacity = 1;
+  },1800);
+}
+
+/* CORAZONES */
+document.addEventListener("click", e=>{
+  let h=document.createElement("div");
+  h.className="heart";
+  h.innerText="💖";
+  h.style.left=e.clientX+"px";
+  h.style.top=e.clientY+"px";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),2000);
+});
+
+</script>
+
+</body>
+</html>
